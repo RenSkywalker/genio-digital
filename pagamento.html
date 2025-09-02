@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagamento - Gênio Digital</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="images/favicon.ico" />
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS Externo -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Script de Partículas (presente na index) -->
+  <script src="particles.min.js"></script>
+
+</head>
+<body>
+
+  <!-- Container das partículas (mesmo da index) -->
+  <div id="particles-js"></div>
+
+  <main>
+    <section class="pagamento-section">
+
+      <h1 class="centered-title">Finalizar pagamento</h1>
+
+      <!-- Primeiro Formulário: Dados Pessoais -->
+      <form id="form-dados" class="formulario">
+        <label for="nome">Nome completo:</label>
+        <input type="text" id="nome" name="nome" required />
+
+        <label for="cpf">CPF:</label>
+        <input type="text" id="cpf" name="cpf" required />
+
+        <label for="telefone">Telefone (com DDD):</label>
+        <input type="tel" id="telefone" name="telefone" required />
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" required />
+
+        <!-- Botão que valida e mostra a próxima etapa -->
+        <button type="submit" id="avancarPagamento" class="botao-vermelho">Avançar</button>
+      </form>
+
+      <!-- Segundo Formulário: Escolha de pagamento -->
+      <div id="form-pagamento" class="formulario" style="display: none;">
+        <h2>Escolha a forma de pagamento:</h2>
+
+        <!-- Radio de opções -->
+<div id="botoes-opcoes">
+  <label class="botao-opcao">
+    <input type="radio" name="pagamento" value="pix" />
+    <img src="images/pix-logo.png" alt="Pix" class="icon" />
+    Pix
+  </label>
+
+  <!-- <label class="botao-opcao">
+    <input type="radio" name="pagamento" value="cartao" />
+    <img src="images/cartao-logo.png" alt="Cartão" class="icon" />
+    Cartão de Débito
+  </label>
+</div> -->
+
+        <!-- PIX: Código Pix + timer -->
+<div id="pix-container" style="display: none; margin-top: 20px; text-align: center;">
+  <p><strong>Chave Pix: <span id="chave-pix">33999397804</span></strong></p>
+  <p><strong>Plano escolhido: <span id="nome-pix"></span></strong></p>
+  <p><strong>Valor: R$ <span id="valor-pix"></span></strong></p>  
+  <div class="pix-chave-container">
+
+    <p style="color: yellow; font-weight: bold; margin-top: 5px;">
+        *Copie a chave pix citada acima, cole no seu aplicativo bancário e coloque o valor do plano correspondente escolhido.
+      </p>
+
+    <button onclick="copiarChavePix()" class="btn-copiar">Copiar chave</button>
+  </div>
+
+          <!-- Temporizador -->
+          <p id="timer" style="color: yellow; font-weight: bold; margin-top: 10px; font-size: 1.2rem;"></p>
+        </div>
+
+        <!-- Cartão: Dados do cartão -->
+  <form id="cartao-container" style="display: none; margin-top: 20px;">
+  <p><strong>Plano escolhido: <span id="nome-cartao"></span></strong></p>
+  <p><strong>Valor: R$ <span id="valor-cartao"></span></strong></p>
+  <label for="numero-cartao">Número do cartão:</label>
+  <input type="text" id="numero-cartao" name="numero-cartao" required />
+
+  <label for="validade">Validade (MM/AA):</label>
+  <input type="text" id="validade" name="validade" required />
+
+  <label for="cvv">CVV:</label>
+  <input type="text" id="cvv" name="cvv" required />
+
+  <p style="color: yellow; font-weight: bold; margin-top: 5px;">
+        *Não se preocupe, seus dados estão seguros. Não temos acesso aos dados do seu cartão, só usamos para a transferência do valor.
+      </p>
+
+  <button type="button" id="btn-enviar-dados" class="botao-vermelho">Enviar dados</button>
+</form>
+
+  <!-- Esconde inicialmente -->
+ <button type="button" id="jaPaguei" class="botao-vermelho" style="margin: 20px auto 0; display: none; max-width: 200px;">Já Paguei!</button>
+
+      <!-- Mensagem de sucesso -->
+      <div id="mensagem-sucesso" class="mensagem-sucesso" style="display: none; text-align: center; margin-top: 20px;">
+        <span style="font-size: 48px; color: green;">✔</span>
+        <p>Ficamos felizes em te ter conosco! Em instantes nossa equipe entrará em contato com você para próximas instruções.</p>
+      </div>
+
+      <!-- Aviso amarelo -->
+      <p style="color: yellow; font-weight: bold; margin-top: 60px;">
+        *Caso tenha algum problema com pagamento, por favor nos contate clicando no botão de WhatsApp flutuante.
+      </p>
+    </section>
+  </main>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <div class="whatsapp-float" onclick="openWhatsApp()" aria-label="WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="white" aria-hidden="true">
+      <path d="M380.9 97.1C339 55.2 286.4 32 231.7 32 104.3 32 0 136.3 0 263.7c0 46.5 12.2 91.7 35.4 131.7L0 480l88.5-23.3c38.5 21.1 82 32.1 126.6 32.1h.1c127.4 0 231.7-104.3 231.7-231.8 0-54.7-23.2-107.2-65.9-148.9zm-149 331.7c-35.3 0-69.9-9.5-100.1-27.5l-7.1-4.2-52.6 13.9 14-51.2-4.6-7.3c-21.8-34.7-33.3-74.9-33.3-116.4 0-117.8 96-213.8 214-213.8 57.3 0 111.1 22.3 151.7 62.9 40.6 40.6 63 94.4 63 151.8 0 118-96 214-214 214zm116.5-156.6c-5.9-3-34.9-17.2-40.3-19.1-5.4-1.9-9.3-3-13.2 3-3.9 6-15 19.1-18.4 23-3.4 3.9-6.8 4.4-12.7 1.5-5.9-2.9-25-9.2-47.6-29.4-17.6-15.6-29.5-34.9-33-41-3.4-6-0.4-9.2 2.5-12.1 2.6-2.6 5.9-6.7 8.9-10 3.1-3.4 4.1-6 6.2-10 2.1-4 1-7.5-0.5-10.5-1.5-3-13.2-31.9-18.1-43.6-4.8-11.7-9.7-10.1-13.2-10.3-3.4-0.2-7.4-0.2-11.3-0.2-3.9 0-10.3 1.5-15.7 7.5-5.4 6-20.7 20.2-20.7 49 0 28.8 21.2 56.7 24.1 60.7 2.9 4 41.6 63.5 100.9 89.1 59.3 25.6 59.3 17.1 70 16 10.7-1.1 34.9-14.2 39.8-28 4.9-13.8 4.9-25.6 3.4-28-1.5-2.4-5.4-3.9-11.3-6.9z"/>
+    </svg>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/particles-config.js"></script>
+</body>
+</html>
